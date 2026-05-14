@@ -1,0 +1,99 @@
+<div class="page-wrapper">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="header-text">
+        <h1 class="page-title">Our Products</h1>
+      </div>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search products</mat-label>
+        <input
+          matInput
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearch()"
+          placeholder="Name or description..."
+        />
+        <mat-icon matPrefix>search</mat-icon>
+        <button
+          *ngIf="searchQuery"
+          mat-icon-button
+          matSuffix
+          (click)="searchQuery = ''; onSearch()"
+          matTooltip="Clear"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="isLoading" class="state-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Loading products...</p>
+    </div>
+
+    <div *ngIf="error" class="state-container">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!isLoading && !error" class="product-grid">
+      <mat-card *ngFor="let product of filteredProducts" class="product-card">
+        <img
+          mat-card-image
+          [src]="product.imgUrl || 'https://placehold.co/400x220?text=No+Image'"
+          [alt]="product.name"
+          class="product-image"
+        />
+        <mat-card-content>
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-description">{{ product.description }}</p>
+        </mat-card-content>
+        <mat-card-footer class="product-footer">
+          <span class="product-price"
+            >${{ product.price | number: "1.2-2" }}</span
+          >
+          <div class="cart-controls">
+            <div class="qty-row">
+              <span class="qty-label">Qty:</span>
+              <button mat-icon-button (click)="decrementQty(product.id)">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <input
+                type="number"
+                class="qty-input"
+                [value]="getQty(product.id)"
+                (change)="setQty(product.id, $any($event.target).value)"
+                min="1"
+              />
+              <button mat-icon-button (click)="incrementQty(product.id)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+            <button
+              mat-raised-button
+              color="primary"
+              class="add-btn"
+              (click)="addToCart(product)"
+            >
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to Cart
+            </button>
+          </div>
+        </mat-card-footer>
+      </mat-card>
+    </div>
+
+    <div
+      *ngIf="!isLoading && !error && filteredProducts.length === 0"
+      class="state-container"
+    >
+      <mat-icon class="empty-icon">search_off</mat-icon>
+      <p>
+        {{
+          searchQuery
+            ? "No products match your search."
+            : "No products available."
+        }}
+      </p>
+    </div>
+  </div>
+</div>

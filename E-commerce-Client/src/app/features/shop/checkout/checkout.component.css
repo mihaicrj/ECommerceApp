@@ -1,0 +1,158 @@
+.page-wrapper {
+  min-height: calc(100vh - 64px);
+  background: #f4f6f9;
+}
+
+.page-container {
+  padding: 32px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: #1a1a2e;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-card {
+  border-radius: 12px !important;
+}
+
+.address-form {
+  padding-top: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.summary-card {
+  border-radius: 12px !important;
+  position: sticky;
+  top: 80px;
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.item-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-detail {
+  color: #888;
+  font-size: 13px;
+}
+
+.item-subtotal {
+  font-weight: 600;
+  text-align: right;
+}
+
+.divider {
+  margin: 16px 0 !important;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.total-amount {
+  color: #1976d2;
+  font-size: 20px;
+}
+
+.action-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px 16px;
+  width: 100%;
+}
+
+.place-order-btn {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: calc(100vh - 64px);
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 80px;
+  width: 80px;
+  height: 80px;
+  color: #4caf50;
+}
+
+.success-container h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.success-container p {
+  color: #666;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+}
